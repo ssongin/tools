@@ -1,0 +1,233 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "springProfile",
+      "type": "promptString",
+      "description": "Spring profile",
+      "default": "dev"
+    },
+    {
+      "id": "testClass",
+      "type": "promptString",
+      "description": "Test class/FQCN or wildcard",
+      "default": "com.example.*Tests"
+    },
+    {
+      "id": "dependency",
+      "type": "promptString",
+      "description": "Dependency name",
+      "default": "spring-boot"
+    },
+    {
+      "id": "gradleModule",
+      "type": "promptString",
+      "description": "Gradle module path, or leave empty for repository root",
+      "default": ""
+    },
+    {
+      "id": "imageName",
+      "type": "promptString",
+      "description": "Container image name",
+      "default": "spring-boot-app:local"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Spring Boot: bootRun (dev)",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "bootRun",
+        "--args=--spring.profiles.active=dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring Boot: bootRun (profile)",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "bootRun",
+        "--args=--spring.profiles.active=${input:springProfile}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring Boot: bootRun (debug)",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "bootRun",
+        "--debug-jvm",
+        "--args=--spring.profiles.active=${input:springProfile}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: test",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: test selected class",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "test",
+        "--tests",
+        "${input:testClass}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: build",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: clean build",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "clean",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: check",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring Boot: bootJar",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "bootJar"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: dependencies",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "dependencies"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: dependency insight",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "dependencyInsight",
+        "--dependency",
+        "${input:dependency}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: list tasks in module",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "if [ -n \"$1\" ]; then ./gradlew -p \"$1\" tasks; else ./gradlew tasks; fi",
+        "_",
+        "${input:gradleModule}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring Boot: bootBuildImage",
+      "type": "shell",
+      "command": "./gradlew",
+      "args": [
+        "bootBuildImage",
+        "--imageName=${input:imageName}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker Compose: up",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "up",
+        "--build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker Compose: down",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "down"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
