@@ -10,6 +10,8 @@ ENV HTTP_PROXY=${HTTP_PROXY} \
     HTTPS_PROXY=${HTTPS_PROXY} \
     NO_PROXY=${NO_PROXY}
 
+COPY shared/ /usr/local/share/devcontainer/
+
 COPY packages.txt /tmp/packages.txt
 
 RUN apt-get update && \

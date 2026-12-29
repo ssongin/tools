@@ -25,7 +25,10 @@
   "remoteUser": "vscode",
   "updateRemoteUserUID": false,
   "mounts": [
-    "source=${localEnv:USERPROFILE}\\.gradle\\gradle.properties,target=/tmp/host-gradle.properties,type=bind,readonly"
+    //Common gradle.properties file for all gradle projects on the host machine.
+    "source=${localEnv:USERPROFILE}\\.gradle\\gradle.properties,target=/tmp/host-gradle.properties,type=bind,readonly", 
+    //Share persistent storage across repositories
+    "source=java-gradle-cache,target=/home/vscode/.gradle,type=volume"
   ],
-  "postStartCommand": "mkdir -p /home/vscode/.gradle && cp /tmp/host-gradle.properties /home/vscode/.gradle/gradle.properties && chmod 600 /home/vscode/.gradle/gradle.properties"
-}
+  "postStartCommand": "mkdir -p /home/vscode/.gradle && cp /tmp/host-gradle.properties /home/vscode/.gradle/gradle.properties && chmod 600 /home/vscode/.gradle/gradle.properties",
+  "postCreateCommand": "mkdir -p .vscode && if [ ! -f .vscode/tasks.json ]; then cp /usr/local/share/devcontainer/tasks.json .vscode/tasks.json; fi && if [ ! -f .vscode/launch.json ]; then cp /usr/local/share/devcontainer/launch.json .vscode/launch.json; fi"}

@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "mainClass",
+      "type": "promptString",
+      "description": "Fully qualified Spring Boot main class",
+      "default": "com.example.Application"
+    },
+    {
+      "id": "projectName",
+      "type": "promptString",
+      "description": "Gradle project name",
+      "default": "application"
+    },
+    {
+      "id": "remoteHost",
+      "type": "promptString",
+      "description": "Remote Java debugger host",
+      "default": "localhost"
+    },
+    {
+      "id": "debugPort",
+      "type": "promptString",
+      "description": "Java debugger port",
+      "default": "5005"
+    }
+  ],
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Attach to Spring Boot (localhost:5005)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005
+    },
+    {
+      "type": "java",
+      "name": "Attach to Java process (host and port)",
+      "request": "attach",
+      "hostName": "${input:remoteHost}",
+      "port": "${input:debugPort}"
+    },
+    {
+      "type": "java",
+      "name": "Launch Java main class",
+      "request": "launch",
+      "mainClass": "${input:mainClass}",
+      "projectName": "${input:projectName}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
