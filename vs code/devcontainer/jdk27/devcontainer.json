@@ -1,0 +1,31 @@
+{
+  "name": "Java 27",
+  "build": {
+    "context": "..",
+    "dockerfile": "jdk27/Dockerfile",
+    "args": {
+      "VARIANT": "27",
+      "HTTP_PROXY": "${localEnv:HTTP_PROXY}",
+      "HTTPS_PROXY": "${localEnv:HTTPS_PROXY}",
+      "NO_PROXY": "${localEnv:NO_PROXY}"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-gradle"
+      ],
+      "settings": {
+        "java.jdt.ls.java.home": "/opt/java/openjdk",
+        "java.import.gradle.java.home": "/opt/java/openjdk"
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": false,
+  "mounts": [
+    "source=${localEnv:USERPROFILE}\\.gradle\\gradle.properties,target=/tmp/host-gradle.properties,type=bind,readonly"
+  ],
+  "postStartCommand": "mkdir -p /home/vscode/.gradle && cp /tmp/host-gradle.properties /home/vscode/.gradle/gradle.properties && chmod 600 /home/vscode/.gradle/gradle.properties"
+}
