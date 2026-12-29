@@ -1,0 +1,5 @@
+git
+curl
+unzip
+wget
+ca-certificates
